@@ -5,7 +5,6 @@ _: {
       services.home-assistant = {
         enable = true;
         configDir = "/opt/home-assistant";
-        openFirewall = false;
         extraComponents = [
           # normal UI integrations
           "adguard"

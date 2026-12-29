@@ -5,11 +5,11 @@
       zram
     ];
 
-    services.journald.extraConfig = ''
-      SystemMaxUse=256M
-      RuntimeMaxUse=128M
-      MaxRetentionSec=7day
-    '';
+    services.journald.settings.Journal = {
+      SystemMaxUse = "256M";
+      RuntimeMaxUse = "128M";
+      MaxRetentionSec = "7day";
+    };
 
     documentation.nixos.enable = false;
   };

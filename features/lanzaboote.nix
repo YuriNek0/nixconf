@@ -24,10 +24,6 @@
           autoEnrollKeys.enable = true;
         };
 
-        # to roll disk encryption keys into TPM, use the following:
-        # $ systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7 --wipe-slot=tpm2 /dev/sdX
-        # TODO add pcr 11 after https://github.com/nix-community/lanzaboote/issues/348
-        initrd.systemd.enable = true;
       };
 
       environment.systemPackages = [ pkgs.sbctl ];

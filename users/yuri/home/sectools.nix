@@ -41,7 +41,8 @@ _: {
           # Credential
           trufflehog
           gitleaks
-          whispers
+          # FIX: Restore when nixpkgs' semgrep dependency is no longer marked broken.
+          # whispers
           secretscanner
 
           # Docker
@@ -121,6 +122,7 @@ _: {
           bloodhound-cli
           bloodhound-py
           enum4linux-ng
+          evil-winrm
           evil-winrm-py
           nbtscan
           powerview

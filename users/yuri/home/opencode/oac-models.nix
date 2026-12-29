@@ -1,3 +1,4 @@
+# Currently disabled
 _: {
   flake.modules.users.yuri.home.oac-models =
     _:

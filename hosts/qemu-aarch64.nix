@@ -28,7 +28,7 @@
           qemu-guest
         ]);
 
-      system.stateVersion = "26.05";
+      system.stateVersion = "26.11";
       environment.sessionVariables = {
         LIBGL_ALWAYS_SOFTWARE = "1";
       };

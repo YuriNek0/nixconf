@@ -2,22 +2,11 @@
 {
   flake.modules.features.stylix =
     {
-      lib,
       pkgs,
       ...
     }:
     {
       imports = [ inputs.stylix.nixosModules.stylix ];
-
-      # FIX: Remove once Stylix targets services.kmscon.extraConfig on NixOS 26.05+.
-      # Older Stylix still declares services.kmscon.config even when its target is disabled.
-      options = {
-        services.kmscon.config = lib.mkOption {
-          type = with lib.types; attrsOf anything;
-          default = { };
-          internal = true;
-        };
-      };
 
       config = {
         stylix = {

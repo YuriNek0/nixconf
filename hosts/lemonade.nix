@@ -75,7 +75,7 @@
         luks-swap UUID=695b24b6-2263-42dc-9db5-1a2545fe8675 /root/swap.key
       '';
 
-      system.stateVersion = "26.05";
+      system.stateVersion = "26.11";
 
       # Network settings
       networking.hostName = "Yuri-Lemonade";
@@ -182,18 +182,6 @@
 
       hardware.enableRedistributableFirmware = true;
       hardware.cpu.intel.updateMicrocode = true;
-
-      # FIX: Temporarily pinning new nvidia driver.
-      hardware.nvidia.package = lib.mkForce (
-        config.boot.kernelPackages.nvidiaPackages.mkDriver {
-          version = "615.78.08";
-          sha256_64bit = "sha256-Pj9t3cLudnoIGFMAr3vjyyhuznZpjS3eNSRZl4LQf/4=";
-          sha256_aarch64 = "sha256-UHYBE1AYHoGgMfD9AS/jX+S+N8eCDWUft6qolK9Eejc=";
-          openSha256 = "sha256-HBINiOjL0ZJLIAJeNIBYHBnwgUXtNwPPtnFpAI1YwF4=";
-          settingsSha256 = "sha256-inDRpG02sdDgHmlqgu/DsgK8OFdOt1fZIYyXdhlGC/c=";
-          persistencedSha256 = "sha256-RzeR6Ldct6MUxjnXRyThdh5Y3jjMehTVg85MtwuWNX4=";
-        }
-      );
 
       nix = {
         settings = {

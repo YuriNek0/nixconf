@@ -122,7 +122,7 @@
         LC_TIME = "en_AU.UTF-8";
       };
 
-      system.stateVersion = "26.05";
+      system.stateVersion = "26.11";
 
       boot.loader = {
         grub.enable = false;

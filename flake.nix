@@ -1,9 +1,9 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -13,7 +13,7 @@
     };
 
     stylix = {
-      url = "github:nix-community/stylix/release-26.05";
+      url = "github:nix-community/stylix/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -23,12 +23,6 @@
 
     uniclip = {
       url = "github:yurinek0/uniclip-rs";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # FIX: Remove once nixpkgs carries Flameshot v14 with https://github.com/flameshot-org/flameshot/pull/4664.
-    flameshot = {
-      url = "github:flameshot-org/flameshot"; # Nightly
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -52,7 +46,7 @@
     };
 
     lanzaboote = {
-      url = "github:nix-community/lanzaboote/v1.0.0";
+      url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

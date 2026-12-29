@@ -39,7 +39,6 @@
       users.groups.plugdev = { };
 
       boot.initrd = {
-        systemd.enable = true;
         availableKernelModules = [
           "usbhid"
           "hid_generic"
@@ -47,8 +46,6 @@
           "ehci_pci"
           "nvme"
         ];
-
-        luks.fido2Support = false; # Avoid conflicts
       };
 
       programs.yubikey-manager.enable = true;

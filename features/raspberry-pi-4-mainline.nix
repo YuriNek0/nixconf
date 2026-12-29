@@ -13,7 +13,6 @@
       # Mainline's DT already describes Bluetooth and full KMS. These profile
       # options add overlays that depend on Raspberry Pi vendor-only symbols.
       hardware.raspberry-pi."4" = {
-        bluetooth.enable = false;
         fkms-3d.enable = false;
         apply-overlays-dtmerge.enable = false;
       };
