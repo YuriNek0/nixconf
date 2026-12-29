@@ -1,10 +1,8 @@
-{ inputs, ... }:
+_:
 {
   flake.modules.users.yuri.home.opencode =
     { pkgs, config, ... }:
     {
-      imports = [ inputs.oac-flake.homeManagerModules.oac ];
-
       home.packages = with pkgs; [
         libnotify
         pulseaudio
@@ -27,7 +25,6 @@
         settings = {
           lsp = true;
           plugin = [ "@mohak34/opencode-notifier@latest" ];
-          default_agent = "OpenAgent";
           permission = {
             external_directory = {
               "/*" = "ask";
@@ -109,12 +106,6 @@
 
         tui = {
           theme = "opencode";
-        };
-
-        oac = {
-          enable = true;
-          profile = "advanced";
-          installAdditionalPaths = true;
         };
       };
     };

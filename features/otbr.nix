@@ -2,7 +2,11 @@
 # and radio in host's nix file.
 _: {
   flake.modules.features.otbr =
-    { pkgs, ... }:
+    {
+      config,
+      lib,
+      ...
+    }:
     {
       boot.kernelModules = [
         "tun"
@@ -53,12 +57,26 @@ _: {
         };
         interfaceName = "wpan0";
       };
-      services.matter-server = {
+      services.matterjs-server = {
         enable = true;
-        extraArgs = { };
       };
-      systemd.services.matter-server.path = [
-        pkgs.local.chip-ota-provider-app
-      ];
+      systemd.services.matterjs-server = {
+        before = [ "home-assistant.service" ];
+        serviceConfig = {
+          StateDirectory = lib.mkForce "matter-server";
+          ExecStart = lib.mkForce (
+            lib.escapeShellArgs (
+              [
+                (lib.getExe config.services.matterjs-server.package)
+                "--storage-path=%S/matter-server"
+                "--listen-address=${config.services.matterjs-server.listenAddress}"
+                "--port=${toString config.services.matterjs-server.port}"
+                "--production-mode"
+              ]
+              ++ config.services.matterjs-server.extraArgs
+            )
+          );
+        };
+      };
     };
 }

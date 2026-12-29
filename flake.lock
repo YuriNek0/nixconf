@@ -426,27 +426,6 @@
         "type": "github"
       }
     },
-    "home-manager_2": {
-      "inputs": {
-        "nixpkgs": [
-          "oac-flake",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798411770,
-        "narHash": "sha256-Fq6dx5k1qIfEomYQ8AI6b6bGb654LTu9h2vHEw7RZeE=",
-        "owner": "nix-community",
-        "repo": "home-manager",
-        "rev": "3162f22b2dec3fb49ae04d8b03f50a3cc251f086",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-community",
-        "repo": "home-manager",
-        "type": "github"
-      }
-    },
     "import-tree": {
       "locked": {
         "lastModified": 1778781969,
@@ -739,44 +718,6 @@
         "type": "github"
       }
     },
-    "oac": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1792443119,
-        "narHash": "sha256-fzjRzT5qLatMGhrlj5g213W0wYv0e7UykPHCkdr+VZM=",
-        "owner": "darrenhinde",
-        "repo": "OpenAgentsControl",
-        "rev": "1ed1dd88d14ce0a4e32b458b6817cdda6f6b1590",
-        "type": "github"
-      },
-      "original": {
-        "owner": "darrenhinde",
-        "repo": "OpenAgentsControl",
-        "type": "github"
-      }
-    },
-    "oac-flake": {
-      "inputs": {
-        "home-manager": "home-manager_2",
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "oac": "oac"
-      },
-      "locked": {
-        "lastModified": 1798463980,
-        "narHash": "sha256-9+ZEyKB5ZEm5GP6hSjCmS5RoKQikrY3JIGiOzKwRoZQ=",
-        "owner": "YuriNek0",
-        "repo": "oac-flake",
-        "rev": "a54ce13ca8cc2ea7ed379b05b9d7da7c471ee7b8",
-        "type": "github"
-      },
-      "original": {
-        "owner": "YuriNek0",
-        "repo": "oac-flake",
-        "type": "github"
-      }
-    },
     "opencode-bin": {
       "inputs": {
         "nixpkgs": [
@@ -925,7 +866,6 @@
         "nix-yazi-plugins": "nix-yazi-plugins",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs",
-        "oac-flake": "oac-flake",
         "opencode-bin": "opencode-bin",
         "pkgs-by-name-for-flake-parts": "pkgs-by-name-for-flake-parts",
         "pwndbg": "pwndbg",

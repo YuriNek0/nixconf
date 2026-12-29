@@ -41,24 +41,35 @@ _: {
           "broadlink"
 
           "firefly_iii"
+
+          "brother"
+          "xiaomi_ble"
+          "ipp"
         ];
 
-        extraPackages = ps: with ps; [
-          setuptools
-          packaging
-        ];
+        extraPackages =
+          ps: with ps; [
+            setuptools
+            packaging
+          ];
 
         config = lib.mkForce null;
       };
 
       networking.firewall = {
-         allowedUDPPortRanges = [
-           { from = 32768; to = 60999; }
-         ];
-    
-         allowedTCPPortRanges = [
-           { from = 32768; to = 60999; }
-         ];
+        allowedUDPPortRanges = [
+          {
+            from = 32768;
+            to = 60999;
+          }
+        ];
+
+        allowedTCPPortRanges = [
+          {
+            from = 32768;
+            to = 60999;
+          }
+        ];
       };
     };
 }

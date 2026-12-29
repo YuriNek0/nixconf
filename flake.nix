@@ -89,11 +89,6 @@
       flake = false;
     };
 
-    oac-flake = {
-      url = "github:YuriNek0/oac-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     nixos-hardware = {
       url = "github:NixOS/nixos-hardware";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -64,6 +64,7 @@ _: {
 
     xdg.configFile."zellij/config.kdl".text = ''
       default_mode "locked"
+      explicit_theme_hue "dark"
       show_startup_tips false
       session_serialization false
 

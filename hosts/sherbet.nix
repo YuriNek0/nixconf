@@ -287,6 +287,13 @@
           backboneInterfaces = [ "end0" ];
         };
 
+        # Match the old NixOS matter-server vendor ID when migrating its fabric,
+        # and use the same LAN interface as the Thread border router for discovery.
+        matterjs-server.extraArgs = [
+          "--vendorid=4939"
+          "--primary-interface=end0"
+        ];
+
         nginx.virtualHosts = {
           _ = {
             default = true;

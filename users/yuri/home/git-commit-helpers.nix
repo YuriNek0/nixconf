@@ -3,19 +3,15 @@ _: {
   flake.modules.users.yuri.home.git-commit-helpers =
     {
       config,
-      options,
       pkgs,
       lib,
       ...
     }:
     let
       model = "openai/gpt-6-luna";
-      agent = "OpenTechnicalWriter";
-
-      hasOacOption = lib.hasAttrByPath [ "programs" "opencode" "oac" "enable" ] options;
       isOpenCodeEnabled = config.programs.opencode.enable or false;
-      isOacEnabled = hasOacOption && config.programs.opencode.oac.enable;
       opencodePackage = config.programs.opencode.package or null;
+      draft = "opencode run --agent plan --model ${lib.escapeShellArg model}";
 
       runtimeInputs =
         with pkgs;
@@ -33,16 +29,7 @@ _: {
         text = ''
           set -euo pipefail
 
-          opencode_model=${lib.escapeShellArg model}
-          opencode_agent=${lib.escapeShellArg agent}
-          oac_enabled=${lib.boolToString isOacEnabled}
-
           ensure_dependencies() {
-            if [ "$oac_enabled" != "true" ]; then
-              printf 'error: programs.opencode.oac.enable must be true; enable yuri-opencode/oac-flake first.\n' >&2
-              exit 1
-            fi
-
             if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
               printf 'error: not inside a git repository.\n' >&2
               exit 1
@@ -70,7 +57,7 @@ _: {
           write_commit_prompt() {
             prompt_file=$1
             {
-              printf 'You are %s.\n' "$opencode_agent"
+              printf 'Use only the supplied Git output. Do not run commands or modify files.\n'
               printf 'Summarize the staged git changes against the previous commit, then generate an atomic commit message.\n'
               printf 'Use a concise subject and optional body. Focus on why the change exists.\n'
               printf 'Print a human-readable summary first, then place only the final commit message between BEGIN_COMMIT_MESSAGE and END_COMMIT_MESSAGE markers.\n\n'
@@ -81,11 +68,6 @@ _: {
               printf '\nStaged diff against HEAD / previous commit:\n'
               git diff --cached --find-renames --find-copies --no-ext-diff
             } > "$prompt_file"
-          }
-
-          run_opencode() {
-            prompt_file=$1
-            opencode --agent "$opencode_agent" run --model "$opencode_model" < "$prompt_file"
           }
 
           extract_commit_message() {
@@ -143,7 +125,7 @@ _: {
           trap 'rm -f "$prompt_file" "$output_file"' EXIT
 
           write_commit_prompt "$prompt_file"
-          run_opencode "$prompt_file" | tee "$output_file"
+          ${draft} < "$prompt_file" | tee "$output_file"
 
           commit_message=$(extract_commit_message < "$output_file")
           if [ -z "$commit_message" ]; then
@@ -167,16 +149,7 @@ _: {
         text = ''
           set -euo pipefail
 
-          opencode_model=${lib.escapeShellArg model}
-          opencode_agent=${lib.escapeShellArg agent}
-          oac_enabled=${lib.boolToString isOacEnabled}
-
           ensure_dependencies() {
-            if [ "$oac_enabled" != "true" ]; then
-              printf 'error: programs.opencode.oac.enable must be true; enable yuri-opencode/oac-flake first.\n' >&2
-              exit 1
-            fi
-
             if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
               printf 'error: not inside a git repository.\n' >&2
               exit 1
@@ -214,7 +187,7 @@ _: {
             current_branch=$(git branch --show-current)
 
             {
-              printf 'You are %s.\n' "$opencode_agent"
+              printf 'Use only the supplied Git output. Do not run commands or modify files.\n'
               printf 'Generate a complete draft Pull Request for the local branch. Do not submit it to GitHub.\n'
               printf 'Return terminal-ready markdown with: title, summary, changes, validation/test plan, risks, and reviewer notes.\n'
               printf 'Base ref: %s\nCurrent branch: %s\nMerge base: %s\n\n' "$base_ref" "$current_branch" "$merge_base"
@@ -227,11 +200,6 @@ _: {
             } > "$prompt_file"
           }
 
-          run_opencode() {
-            prompt_file=$1
-            opencode --agent "$opencode_agent" run --model "$opencode_model" < "$prompt_file"
-          }
-
           ensure_dependencies
 
           base_ref=$(detect_base_ref "''${1:-}")
@@ -239,15 +207,15 @@ _: {
           trap 'rm -f "$prompt_file"' EXIT
 
           write_pr_prompt "$prompt_file" "$base_ref"
-          run_opencode "$prompt_file"
+          ${draft} < "$prompt_file"
         '';
       };
     in
     {
       assertions = [
         {
-          assertion = isOpenCodeEnabled && isOacEnabled;
-          message = "git-commit-helpers refuses to build unless oac-flake is enabled via programs.opencode.oac.enable.";
+          assertion = isOpenCodeEnabled;
+          message = "git-commit-helpers requires programs.opencode.enable.";
         }
       ];
 
